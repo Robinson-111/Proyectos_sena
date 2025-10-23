@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Empleados</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; color: #555; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .nuevo-btn { 
+            display: inline-block; 
+            padding: 10px 15px; 
+            background-color: #28a745; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 4px;
+        }
+        .btn-editar, .btn-eliminar, .btn-proyectos {
+            padding: 8px 12px;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+        .btn-editar { background-color: #007bff; }
+        .btn-eliminar { background-color: #dc3545; }
+        .btn-proyectos { background-color: #17a2b8; }
+    </style>
+</head>
+<body>
+
+    <h2>Lista de Empleados</h2>
+    <a href="/empleados/nuevo" class="nuevo-btn">Nuevo Empleado</a>
+    <a href="/proyectos/lista" class="nuevo-btn" style="background-color: #17a2b8; margin-left: 10px;">Ver Proyectos</a>
+    <a href="/empleados/export/excel" class="nuevo-btn" style="background-color: #28a745; margin-left: 10px;">Exportar Excel</a>
+    <a href="/empleados/export/pdf" class="nuevo-btn" style="background-color: #dc3545; margin-left: 10px;">Exportar PDF</a>
+    <br><br>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Cargo</th>
+                <th>Salario</th>
+                <th>Email</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="empleado : ${empleados}">
+                <td th:text="${empleado.id}"></td>
+                <td th:text="${empleado.nombre}"></td>
+                <td th:text="${empleado.cargo}"></td>
+                <td th:text="${empleado.salario}"></td>
+                <td th:text="${empleado.email}"></td>
+                <td>
+                    <a th:href="@{/proyectos/empleado/{id}(id=${empleado.id})}" class="btn-proyectos">Ver Proyectos</a>
+                    <a th:href="@{/empleados/editar/{id}(id=${empleado.id})}" class="btn-editar">Editar</a>
+                    <form th:action="@{/empleados/eliminar/{id}(id=${empleado.id})}" method="post" style="display: inline;">
+                        <button type="submit" class="btn-eliminar" onclick="return confirm('¿Estás seguro de que quieres eliminar este empleado?')">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

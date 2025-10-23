@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Proyectos del Empleado</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; color: #555; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .volver-btn { 
+            display: inline-block; 
+            padding: 10px 15px; 
+            margin-top: 20px;
+            background-color: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 4px;
+        }
+        .volver-btn:hover {
+            background-color: #0056b3;
+        }
+        .task-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Proyectos del Empleado</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID Empleado</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+                <th>Tareas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="proyecto : ${proyectos}">
+                <td th:text="${proyecto.empleadoId}"></td>
+                <td th:text="${proyecto.nombre}"></td>
+                <td th:text="${proyecto.descripcion}"></td>
+                <td th:text="${proyecto.estado}"></td>
+                <td>
+                    <ul class="task-list">
+                        <li th:each="tarea : ${proyecto.tareas}" th:text="${tarea.nombre}"></li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <br>
+    <a href="/empleados/lista" class="volver-btn">Volver a la lista de empleados</a>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Proyectos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 8px 12px; text-decoration: none; border-radius: 4px; color: white; margin-right: 5px; }
+        .btn-success { background-color: #28a745; }
+        .btn-info { background-color: #17a2b8; }
+        .btn-danger { background-color: #dc3545; }
+        .task-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Lista de Proyectos</h2>
+    <a th:href="@{/proyectos/nuevo}" class="btn btn-success">Nuevo Proyecto</a>
+    <a th:href="@{/empleados/lista}" class="btn btn-info">Ver Empleados</a>
+    <a th:href="@{/proyectos/export/excel}" class="btn" style="background-color: #28a745;">Exportar Excel</a>
+    <a th:href="@{/proyectos/export/pdf}" class="btn" style="background-color: #dc3545;">Exportar PDF</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Empleado ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Tareas</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="proyecto : ${proyectos}">
+                <td th:text="${proyecto.empleadoId}"></td>
+                <td th:text="${proyecto.nombre}"></td>
+                <td th:text="${proyecto.descripcion}"></td>
+                <td>
+                    <ul class="task-list">
+                        <li th:each="tarea : ${proyecto.tareas}" th:text="${tarea.nombre}"></li>
+                    </ul>
+                </td>
+                <td>
+                    <a th:href="@{/proyectos/editar/{id}(id=${proyecto.id})}" class="btn btn-info">Editar</a>
+                    <form th:action="@{/proyectos/eliminar/{id}(id=${proyecto.id})}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('¿Estás seguro de que quieres eliminar este proyecto?');">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
